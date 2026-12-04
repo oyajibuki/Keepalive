@@ -61,10 +61,12 @@ async function handle(id) {
       headers: { Authorization: `Bearer ${TOKEN}` },
     });
     if (!res.ok) {
-      result.status = 'FAIL';
+      // restart API が通らなくても、このあとの keep-alive.js が *.hf.space を訪問して起こす。
+      // ここで FAIL にすると後続の巡回まで止まってしまうので WARN に留める。
+      result.status = 'WARN';
       result.note += ` / restart 失敗 (HTTP ${res.status})`;
       if (res.status === 401 || res.status === 403) {
-        result.note += ' — トークンの権限を確認してください';
+        result.note += ' — HF_TOKEN が無効か write 権限がありません。ブラウザ訪問で起床を試みます';
       }
       return result;
     }

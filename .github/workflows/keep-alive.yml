@@ -41,6 +41,9 @@ on:
     # 注意2: 分は :00 や :30 を避けること（欠落しやすくなる）。
     # 注意3: パブリックリポジトリなら Actions の実行時間は無料。間隔を詰めても課金されない。
     - cron: '17 */2 * * *'
+    # 予備: GitHub が定時実行を大量に間引くため（12/2〜12/3 は 27時間空いた）、
+    # 奇数時 :47 にも仕込んで発火の機会を倍にする。重なっても concurrency で順番待ちになる。
+    - cron: '47 1-23/2 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -81,7 +84,10 @@ jobs:
           echo "RUN_STARTED_AT=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_ENV"
 
       # HF Space は訪問しても起きないので、先に API で叩き起こす
+      # 失敗しても後続の巡回は必ず実行する（ここで止まると全対象が寝てしまう）
       - name: Wake Hugging Face Spaces
+        id: hf
+        continue-on-error: true
         shell: bash
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -91,6 +97,8 @@ jobs:
 
       # ログイン後にしかクエリが飛ばないアプリのために、DB へ直接到達させる
       - name: Ping Supabase
+        id: supabase
+        continue-on-error: true
         shell: bash
         env:
           # URL は秘密情報ではないので urls.json 側で管理する
@@ -125,7 +133,7 @@ jobs:
         run: |
           echo "" >> docs/last-run.log
           echo "--- Result ---" >> docs/last-run.log
-          echo "keep-alive: ${{ steps.keepalive.outcome }}" >> docs/last-run.log
+          echo "hf: ${{ steps.hf.outcome }} / supabase: ${{ steps.supabase.outcome }} / keep-alive: ${{ steps.keepalive.outcome }}" >> docs/last-run.log
 
           node report.js 2>&1 | sed -E -f scrub.sed | tee -a docs/last-run.log
 
@@ -154,8 +162,9 @@ jobs:
           if-no-files-found: ignore
 
       # 履歴を残したうえで、巡回が失敗していればジョブを失敗させる
-      - name: Fail if keep-alive failed
-        if: steps.keepalive.outcome == 'failure'
+      - name: Fail if any step failed
+        if: steps.keepalive.outcome == 'failure' || steps.hf.outcome == 'failure' || steps.supabase.outcome == 'failure'
         run: |
-          echo "keep-alive.js が失敗しました。ダッシュボードで対象を確認してください。" >&2
+          echo "HF: ${{ steps.hf.outcome }} / Supabase: ${{ steps.supabase.outcome }} / keep-alive: ${{ steps.keepalive.outcome }}" >&2
+          echo "失敗したステップがあります。ダッシュボードで対象を確認してください。" >&2
           exit 1
