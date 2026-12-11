@@ -1,53 +1,55 @@
 === Keep Alive デバッグログ ===
-run    : https://github.com/oyajibuki/Keepalive/actions/runs/48524410920
+run    : https://github.com/oyajibuki/Keepalive/actions/runs/48684225101
 trigger: schedule
-started: 2026-12-10 10:23:10 UTC
+started: 2026-12-11 00:44:39 UTC
 
 --- Wake Hugging Face Spaces ---
-[2026-12-10 10:23:10] HF Spaces 2 件
-[2026-12-10 10:23:10] 確認: AutoCraft502/ai-subtitle
-[2026-12-10 10:23:11]   ✅ 稼働中: AutoCraft502/ai-subtitle
-[2026-12-10 10:23:11]   ✅ OK — stage=RUNNING
-[2026-12-10 10:23:11] 確認: AutoCraft502/clearcut
-[2026-12-10 10:23:11]   ✅ 稼働中: AutoCraft502/clearcut
-[2026-12-10 10:23:11]   ✅ OK — stage=RUNNING
+[2026-12-11 00:44:39] HF Spaces 2 件
+[2026-12-11 00:44:39] 確認: AutoCraft502/ai-subtitle
+[2026-12-11 00:44:40]   ✅ 稼働中: AutoCraft502/ai-subtitle
+[2026-12-11 00:44:40]   ✅ OK — stage=RUNNING
+[2026-12-11 00:44:40] 確認: AutoCraft502/clearcut
+[2026-12-11 00:44:40]   ✅ 稼働中: AutoCraft502/clearcut
+[2026-12-11 00:44:40]   ✅ OK — stage=RUNNING
 
 --- Ping Supabase ---
-[2026-12-10 10:23:12] ✅ OK — FitSign (templates) — HTTP 200 / クエリ到達 (720 bytes)
-[2026-12-10 10:23:14] ✅ OK — NekoBase (cats) — HTTP 200 / クエリ到達 (2 bytes)
-[2026-12-10 10:23:15] ✅ OK — KnowledgeMap (user_progress) — HTTP 200 / クエリ到達 (2 bytes)
+[2026-12-11 00:44:42] ✅ OK — FitSign (templates) — HTTP 200 / クエリ到達 (720 bytes)
+[2026-12-11 00:44:43] ✅ OK — NekoBase (cats) — HTTP 200 / クエリ到達 (2 bytes)
+[2026-12-11 00:44:44] ✅ OK — KnowledgeMap (user_progress) — HTTP 200 / クエリ到達 (2 bytes)
 
 --- Run keep-alive ---
-[2026-12-10 10:23:39] 対象 13 件
-[2026-12-10 10:23:39] 訪問: https://oshipay.streamlit.app/?page=ranking&did=dev_7d761837993847aea016
-[2026-12-10 10:24:11]   ✅ OK — HTTP 200 / WebSocket 接続確認
-[2026-12-10 10:24:11] 訪問: https://fit-sign.streamlit.app/
-[2026-12-10 10:24:42]   ✅ OK — HTTP 200 / WebSocket 接続確認
-[2026-12-10 10:24:42] 訪問: https://its-me-indol.vercel.app/
-[2026-12-10 10:24:47]   ✅ OK — HTTP 200
-[2026-12-10 10:24:47] 訪問: https://oyajibuki.github.io/resize-tool/
-[2026-12-10 10:24:51]   ✅ OK — HTTP 200
-[2026-12-10 10:24:51] 訪問: https://aozora-ruby-remover-n4dpzggyj553wsbnqpl7at.streamlit.app/
-[2026-12-10 10:25:23]   ✅ OK — HTTP 200 / WebSocket 接続確認
-[2026-12-10 10:25:23] 訪問: https://oyajibuki.github.io/csv-app/
-[2026-12-10 10:25:27]   ✅ OK — HTTP 200
-[2026-12-10 10:25:27] 訪問: https://itpassport.vercel.app/itp
-[2026-12-10 10:25:31]   ✅ OK — HTTP 200
-[2026-12-10 10:25:31] 訪問: https://oyajibuki.github.io/TuneDrop/
-[2026-12-10 10:25:35]   ✅ OK — HTTP 200
-[2026-12-10 10:25:35] 訪問: https://trush-quest.vercel.app/#
-[2026-12-10 10:25:40]   ✅ OK — HTTP 200
-[2026-12-10 10:25:40] 訪問: https://oyajibuki.github.io/WalkCraft/
-[2026-12-10 10:25:44]   ✅ OK — HTTP 200
-[2026-12-10 10:25:44] 訪問: https://fit-sign.streamlit.app/?code=94d7f18f-894a-435c-bd5d-2be295035426&fid=6231718a-0bda-4e61-8eeb-0677000f7dbf
-[2026-12-10 10:26:15]   ✅ OK — HTTP 200 / WebSocket 接続確認
-[2026-12-10 10:26:15] 訪問: https://autocraft502-ai-subtitle.hf.space/
-[2026-12-10 10:26:46]   ✅ OK — HTTP 200
-[2026-12-10 10:26:46] 訪問: https://autocraft502-clearcut.hf.space/
-[2026-12-10 10:27:17]   ✅ OK — HTTP 200
-[2026-12-10 10:27:17] 全件完了
+[2026-12-11 00:45:03] 対象 13 件
+[2026-12-11 00:45:03] 訪問: https://oshipay.streamlit.app/?page=ranking&did=dev_7d761837993847aea016
+[2026-12-11 00:45:35]   ✅ OK — HTTP 200 / WebSocket 接続確認
+[2026-12-11 00:45:35] 訪問: https://fit-sign.streamlit.app/
+[2026-12-11 00:45:42]   → スリープ中。起こします: https://fit-sign.streamlit.app/
+[2026-12-11 00:46:12]   ✅ OK (起床させました) — HTTP 200 / WebSocket 接続確認
+[2026-12-11 00:46:12] 訪問: https://its-me-indol.vercel.app/
+[2026-12-11 00:46:16]   ✅ OK — HTTP 200
+[2026-12-11 00:46:16] 訪問: https://oyajibuki.github.io/resize-tool/
+[2026-12-11 00:46:21]   ✅ OK — HTTP 200
+[2026-12-11 00:46:21] 訪問: https://aozora-ruby-remover-n4dpzggyj553wsbnqpl7at.streamlit.app/
+[2026-12-11 00:46:27]   → スリープ中。起こします: https://aozora-ruby-remover-n4dpzggyj553wsbnqpl7at.streamlit.app/
+[2026-12-11 00:46:57]   ✅ OK (起床させました) — HTTP 200 / WebSocket 接続確認
+[2026-12-11 00:46:57] 訪問: https://oyajibuki.github.io/csv-app/
+[2026-12-11 00:47:02]   ✅ OK — HTTP 200
+[2026-12-11 00:47:02] 訪問: https://itpassport.vercel.app/itp
+[2026-12-11 00:47:06]   ✅ OK — HTTP 200
+[2026-12-11 00:47:06] 訪問: https://oyajibuki.github.io/TuneDrop/
+[2026-12-11 00:47:11]   ✅ OK — HTTP 200
+[2026-12-11 00:47:11] 訪問: https://trush-quest.vercel.app/#
+[2026-12-11 00:47:15]   ✅ OK — HTTP 200
+[2026-12-11 00:47:15] 訪問: https://oyajibuki.github.io/WalkCraft/
+[2026-12-11 00:47:19]   ✅ OK — HTTP 200
+[2026-12-11 00:47:19] 訪問: https://fit-sign.streamlit.app/?code=94d7f18f-894a-435c-bd5d-2be295035426&fid=6231718a-0bda-4e61-8eeb-0677000f7dbf
+[2026-12-11 00:47:51]   ✅ OK — HTTP 200 / WebSocket 接続確認
+[2026-12-11 00:47:51] 訪問: https://autocraft502-ai-subtitle.hf.space/
+[2026-12-11 00:48:21]   ✅ OK — HTTP 200
+[2026-12-11 00:48:21] 訪問: https://autocraft502-clearcut.hf.space/
+[2026-12-11 00:48:52]   ✅ OK — HTTP 200
+[2026-12-11 00:48:52] 全件完了
 
 --- Result ---
 hf: success / supabase: success / keep-alive: success
 履歴を更新しました: 90 回分 / 対象 18 件 (OK=18)
-finished: 2026-12-10 10:27:17 UTC
+finished: 2026-12-11 00:48:52 UTC
